@@ -316,7 +316,8 @@ class ContentNegotiatingViewResolverTests {
 		request.setRequestURI("/test.html");
 
 		ContentNegotiationManager manager =
-				new ContentNegotiationManager(new org.springframework.web.accept.PathExtensionContentNegotiationStrategy());
+				new ContentNegotiationManager(new org.springframework.web.accept.PathExtensionContentNegotiationStrategy(
+						Collections.singletonMap("html", MediaType.TEXT_HTML)));
 
 		ViewResolver viewResolverMock1 = mock(ViewResolver.class, "viewResolver1");
 		ViewResolver viewResolverMock2 = mock(ViewResolver.class, "viewResolver2");
