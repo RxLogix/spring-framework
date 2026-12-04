@@ -255,6 +255,7 @@ properties. Alternatively, configure custom accessors via
 `SimpleEvaluationContext.forPropertyAccessors(...)`, potentially disable assignment, and
 optionally activate method resolution and/or a type converter through the builder.
 
+[[expressions-evaluation-context-security]]
 By default, `SimpleEvaluationContext` uses a restricted conversion service for type
 conversion: a `DefaultConversionService` without the converters that convert a value by
 reflectively invoking a constructor or method of an arbitrary type. Conversions for
@@ -278,7 +279,7 @@ A `TypeConverter` or `ConversionService` registered via the `SimpleEvaluationCon
 builder is used as-is. If it converts values by reflectively invoking constructors or
 methods – as a `DefaultConversionService` and a `StandardTypeConverter` created via its
 no-arg constructor do – every type to which a value may be converted during evaluation
-must meet the same <<expressions-evaluation-context-object-design,object design>>
+must meet the same object design
 requirements as any other object reachable from the expression.
 ====
 
