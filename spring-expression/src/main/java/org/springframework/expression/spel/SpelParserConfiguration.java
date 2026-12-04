@@ -357,7 +357,6 @@ public class SpelParserConfiguration {
 	 * Return the maximum number of operations permitted during SpEL expression
 	 * evaluation.
 	 * @since 6.2.19
-	 * @see Builder#maximumOperations(int)
 	 */
 	public int getMaximumOperations() {
 		return this.maximumOperations;

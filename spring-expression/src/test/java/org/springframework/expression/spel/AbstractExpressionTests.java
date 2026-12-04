@@ -273,10 +273,8 @@ public abstract class AbstractExpressionTests {
 	}
 
 	private static ExpressionParser createParser(int maxOperations) {
-		return new SpelExpressionParser(SpelParserConfiguration.builder()
-				.compilerMode(SpelCompilerMode.OFF)
-				.maximumOperations(maxOperations)
-				.build());
+		return new SpelExpressionParser(new SpelParserConfiguration(SpelCompilerMode.OFF, null, false, false,
+				256, SpelParserConfiguration.DEFAULT_MAX_EXPRESSION_LENGTH, maxOperations));
 	}
 
 	/**
