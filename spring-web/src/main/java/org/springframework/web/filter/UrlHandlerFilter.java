@@ -309,8 +309,8 @@ public final class UrlHandlerFilter extends OncePerRequestFilter {
 				throws IOException {
 
 			String location = trimTrailingSlash(request.getRequestURI());
-			if (location.length() > 2 && location.startsWith("//")) {
-				location = (location.charAt(2) != '/' ? location.substring(1) : location);
+			while (location.length() > 2 && location.startsWith("//")) {
+				location = location.substring(1);
 			}
 
 			response.resetBuffer();
